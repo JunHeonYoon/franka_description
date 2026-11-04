@@ -41,6 +41,7 @@
                          hand_vis_mesh_materials:='[]'
                          finger_vis_mesh_materials:='[]'
                          ee_vis_mesh_materials:='[]'
+                         umi_tip:=false
                          **cam_body">
 
         <xacro:franka_arm
@@ -85,7 +86,8 @@
                         hand_vis_mesh_indices="${hand_vis_mesh_indices}"
                         finger_vis_mesh_indices="${finger_vis_mesh_indices}"
                         hand_vis_mesh_materials="${hand_vis_mesh_materials}"
-                        finger_vis_mesh_materials="${finger_vis_mesh_materials}">
+                        finger_vis_mesh_materials="${finger_vis_mesh_materials}"
+                        umi_tip="${umi_tip}">
                         <!-- pass cam_body block through into the hand body -->
                         <cam_body>
                             <xacro:insert_block name="cam_body" />

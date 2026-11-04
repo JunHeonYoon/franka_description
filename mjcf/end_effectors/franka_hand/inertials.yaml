@@ -18,3 +18,16 @@ leftfinger: &finger
     yy: 2.375e-06
     zz: 7.5e-07
 rightfinger: *finger
+
+# Principal-axis form of the URDF leftfinger_umi/rightfinger_umi tensor
+# (urdf/end_effectors/franka_hand/inertials.yaml), exact to machine precision.
+leftfinger_umi: &finger_umi
+  origin:
+    xyz: -0.017 -1.341e-05 0.047
+    quat: 0.996256282 -0.000500224 0.086402093 -0.002801685
+  mass: 0.04
+  diaginertia:
+    xx: 3.628969e-05
+    yy: 3.825007e-05
+    zz: 6.270239e-06
+rightfinger_umi: *finger_umi

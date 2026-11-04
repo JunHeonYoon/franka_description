@@ -16,6 +16,7 @@
                         finger_vis_mesh_indices:='[0]'
                         hand_vis_mesh_materials:='[]'
                         finger_vis_mesh_materials:='[]'
+                        umi_tip:=false
                         **cam_body">
 
         <xacro:property name="ee_prefix" default="robot_" />
@@ -27,6 +28,20 @@
         <xacro:property name="finger_vis_indices_raw" value="${str(finger_vis_mesh_indices).strip('[]')}" />
         <xacro:property name="finger_vis_materials_raw" value="${str(finger_vis_mesh_materials).strip('[]')}" />
 
+        <!-- Finger mounting frame. The UMI tip mesh is modelled along -x, so with the UMI
+             tip fitted the whole finger frame is rotated -90 deg about z; the slide axis is
+             rotated with it so the fingers still open along the hand y axis. -->
+        <xacro:if value="${umi_tip}">
+            <xacro:property name="finger1_euler" value="0 0 ${-pi/2}" />
+            <xacro:property name="finger2_euler" value="0 0 ${pi/2}" />
+            <xacro:property name="finger_axis"   value="-1 0 0" />
+        </xacro:if>
+        <xacro:unless value="${umi_tip}">
+            <xacro:property name="finger1_euler" value="0 0 0" />
+            <xacro:property name="finger2_euler" value="0 0 ${pi}" />
+            <xacro:property name="finger_axis"   value="0 1 0" />
+        </xacro:unless>
+
         <!--  hand body  -->
         <body name="${ee_prefix}hand" pos="${xyz_ee}" euler="${rpy_ee}" gravcomp="1">
             <xacro:ee_link_with_sc name="hand" prefix="${ee_prefix}" vis_mesh_indices="${hand_vis_mesh_indices}" vis_mesh_materials="${hand_vis_mesh_materials}" />
@@ -35,36 +50,60 @@
             <site name="${ee_prefix}hand_tcp" pos="${tcp_xyz}" euler="${tcp_rpy}" />
 
             <!-- leftfinger body -->
-            <body name="${ee_prefix}leftfinger" pos="0 0 0.0584" euler="0 0 0" gravcomp="1">
-                <joint name="${ee_prefix}finger_joint1" class="finger" />
-                <xacro:ee-inertial name="leftfinger" />
+            <body name="${ee_prefix}leftfinger" pos="0 0 0.0584" euler="${finger1_euler}" gravcomp="1">
+                <joint name="${ee_prefix}finger_joint1" class="finger" axis="${finger_axis}" />
+                <xacro:unless value="${umi_tip}">
+                    <xacro:ee-inertial name="leftfinger" />
 
-                <!-- Visual mesh geoms -->
-                <xacro:emit_ee_visual_meshes geom_prefix="${ee_prefix}" geom_name_stem="leftfinger" mesh_name_stem="finger" vis_indices_raw="${finger_vis_indices_raw}" vis_materials_raw="${finger_vis_materials_raw}" i="0" />
+                    <!-- Visual mesh geoms -->
+                    <xacro:emit_ee_visual_meshes geom_prefix="${ee_prefix}" geom_name_stem="leftfinger" mesh_name_stem="finger" vis_indices_raw="${finger_vis_indices_raw}" vis_materials_raw="${finger_vis_materials_raw}" i="0" />
 
-                <!-- Collision geoms -->
-                <geom type="box" size="0.0085 0.004 0.0085" pos="0 0.0055 0.0445"/>
-                <geom type="box" size="0.003 0.002 0.003" pos="0.0055 0.002 0.05"/>
-                <geom type="box" size="0.003 0.002 0.003" pos="-0.0055 0.002 0.05"/>
-                <geom type="box" size="0.003 0.002 0.0035" pos="0.0055 0.002 0.0395"/>
-                <geom type="box" size="0.003 0.002 0.0035" pos="-0.0055 0.002 0.0395"/>
+                    <!-- Collision geoms -->
+                    <geom type="box" size="0.0085 0.004 0.0085" pos="0 0.0055 0.0445"/>
+                    <geom type="box" size="0.003 0.002 0.003" pos="0.0055 0.002 0.05"/>
+                    <geom type="box" size="0.003 0.002 0.003" pos="-0.0055 0.002 0.05"/>
+                    <geom type="box" size="0.003 0.002 0.0035" pos="0.0055 0.002 0.0395"/>
+                    <geom type="box" size="0.003 0.002 0.0035" pos="-0.0055 0.002 0.0395"/>
+                </xacro:unless>
+                <xacro:if value="${umi_tip}">
+                    <xacro:ee-inertial name="leftfinger_umi" />
+
+                    <!-- UMI tip visual mesh -->
+                    <geom name="${ee_prefix}leftfinger_umi_visual" type="mesh" mesh="UMI_tip"
+                          material="black" class="visual" />
+
+                    <!-- UMI tip collision geom -->
+                    <geom type="box" size="0.01954445 0.0125 0.0555" pos="-0.01993575 0 0.0635" class="collision" />
+                </xacro:if>
 
             </body> <!-- leftfinger -->
 
             <!-- rightfinger body -->
-            <body name="${ee_prefix}rightfinger" pos="0 0 0.0584" euler="0 0 ${pi}" gravcomp="1">
-                <joint name="${ee_prefix}finger_joint2" class="finger" />
-                <xacro:ee-inertial name="rightfinger" />
+            <body name="${ee_prefix}rightfinger" pos="0 0 0.0584" euler="${finger2_euler}" gravcomp="1">
+                <joint name="${ee_prefix}finger_joint2" class="finger" axis="${finger_axis}" />
+                <xacro:unless value="${umi_tip}">
+                    <xacro:ee-inertial name="rightfinger" />
 
-                <!-- Visual mesh geoms -->
-                <xacro:emit_ee_visual_meshes geom_prefix="${ee_prefix}" geom_name_stem="rightfinger" mesh_name_stem="finger" vis_indices_raw="${finger_vis_indices_raw}" vis_materials_raw="${finger_vis_materials_raw}" i="0" />
+                    <!-- Visual mesh geoms -->
+                    <xacro:emit_ee_visual_meshes geom_prefix="${ee_prefix}" geom_name_stem="rightfinger" mesh_name_stem="finger" vis_indices_raw="${finger_vis_indices_raw}" vis_materials_raw="${finger_vis_materials_raw}" i="0" />
 
-                <!-- Collision geoms -->
-                <geom type="box" size="0.0085 0.004 0.0085" pos="0 0.0055 0.0445"/>
-                <geom type="box" size="0.003 0.002 0.003" pos="0.0055 0.002 0.05"/>
-                <geom type="box" size="0.003 0.002 0.003" pos="-0.0055 0.002 0.05"/>
-                <geom type="box" size="0.003 0.002 0.0035" pos="0.0055 0.002 0.0395"/>
-                <geom type="box" size="0.003 0.002 0.0035" pos="-0.0055 0.002 0.0395"/>
+                    <!-- Collision geoms -->
+                    <geom type="box" size="0.0085 0.004 0.0085" pos="0 0.0055 0.0445"/>
+                    <geom type="box" size="0.003 0.002 0.003" pos="0.0055 0.002 0.05"/>
+                    <geom type="box" size="0.003 0.002 0.003" pos="-0.0055 0.002 0.05"/>
+                    <geom type="box" size="0.003 0.002 0.0035" pos="0.0055 0.002 0.0395"/>
+                    <geom type="box" size="0.003 0.002 0.0035" pos="-0.0055 0.002 0.0395"/>
+                </xacro:unless>
+                <xacro:if value="${umi_tip}">
+                    <xacro:ee-inertial name="rightfinger_umi" />
+
+                    <!-- UMI tip visual mesh -->
+                    <geom name="${ee_prefix}rightfinger_umi_visual" type="mesh" mesh="UMI_tip"
+                          material="black" class="visual" />
+
+                    <!-- UMI tip collision geom -->
+                    <geom type="box" size="0.01954445 0.0125 0.0555" pos="-0.01993575 0 0.0635" class="collision" />
+                </xacro:if>
 
             </body> <!-- rightfinger -->
 

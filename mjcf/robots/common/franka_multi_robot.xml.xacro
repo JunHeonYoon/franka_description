@@ -48,7 +48,8 @@
                          link7_vis_mesh_materials:='[]'
                          hand_vis_mesh_materials:='[]'
                          finger_vis_mesh_materials:='[]'
-                         ee_vis_mesh_materials:='[]'">
+                         ee_vis_mesh_materials:='[]'
+                         umi_tip:=false">
 
         <!-- Parse arm_ids and robot_prefixes (comma or space separated) -->
         <xacro:property name="arm_ids_list"
@@ -117,7 +118,8 @@
                                 hand_vis_mesh_indices="${hand_vis_mesh_indices}"
                                 finger_vis_mesh_indices="${finger_vis_mesh_indices}"
                                 hand_vis_mesh_materials="${hand_vis_mesh_materials}"
-                                finger_vis_mesh_materials="${finger_vis_mesh_materials}">
+                                finger_vis_mesh_materials="${finger_vis_mesh_materials}"
+                                umi_tip="${umi_tip}">
                                 <cam_body/>
                             </xacro:franka_hand>
                         </xacro:if>

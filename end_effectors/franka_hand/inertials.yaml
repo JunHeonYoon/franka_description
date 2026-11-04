@@ -24,3 +24,17 @@ leftfinger: &finger
     xz: 0.00000000
     yz: 0
 rightfinger: *finger
+
+leftfinger_umi: &finger_umi
+  origin:
+    xyz: -0.017 -1.341e-05 0.047
+    rpy: 0 0 0
+  mass: 0.04
+  inertia:
+    xx: 3.54e-05
+    yy: 3.825e-05
+    zz: 7.16e-06
+    xy: 8.125e-09
+    xz: -5.091e-06
+    yz: -1.806e-08
+rightfinger_umi: *finger_umi

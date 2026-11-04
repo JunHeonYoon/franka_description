@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <mujoco xmlns:xacro="http://www.ros.org/wiki/xacro">
     <!-- Shared Franka hand assets for MJCF scenes. -->
-    <xacro:macro name="franka_hand_assets" params="">
+    <xacro:macro name="franka_hand_assets" params="umi_tip:=false">
         <mesh name="hand_0"   file="$(find franka_description)/meshes/robot_ee/franka_hand_white/visual/hand_0.obj"/>
         <mesh name="hand_1"   file="$(find franka_description)/meshes/robot_ee/franka_hand_white/visual/hand_1.obj"/>
         <mesh name="hand_2"   file="$(find franka_description)/meshes/robot_ee/franka_hand_white/visual/hand_2.obj"/>
@@ -11,5 +11,10 @@
         <mesh name="finger_1" file="$(find franka_description)/meshes/robot_ee/franka_hand_white/visual/finger_1.obj"/>
 
         <mesh name="hand_coll" file="$(find franka_description)/meshes/robot_ee/franka_hand_white/collision/hand.stl"/>
+
+        <!-- UMI tip: replaces the standard fingers when umi_tip is enabled -->
+        <xacro:if value="${umi_tip}">
+            <mesh name="UMI_tip" file="$(find franka_description)/meshes/robot_ee/franka_hand_white/visual/UMI_tip.stl"/>
+        </xacro:if>
     </xacro:macro>
 </mujoco>

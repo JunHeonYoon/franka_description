@@ -16,7 +16,8 @@
                      gazebo="$(arg gazebo)"
                      description_pkg="$(arg description_pkg)"
                      with_sc="$(arg with_sc)"
-                     fix_finger="$(arg fix_finger)">
+                     fix_finger="$(arg fix_finger)"
+                     umi_tip="$(arg umi_tip)" />
    </xacro:franka_hand>
 
 </robot>

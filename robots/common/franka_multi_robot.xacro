@@ -29,7 +29,8 @@
                       gazebo_effort:=false
                       description_pkg:='franka_description'
                       connected_to:='base'
-                      fix_finger:=false">
+                      fix_finger:=false
+                      umi_tip:=false">
 
     <xacro:include filename="$(find franka_description)/robots/common/utils.xacro" />
     <xacro:include filename="$(find franka_description)/robots/common/franka_arm.xacro" />
@@ -122,6 +123,7 @@
             description_pkg="${description_pkg}"
             with_sc="${with_sc}"
             fix_finger="${fix_finger}"
+            umi_tip="${umi_tip}"
           />
         </xacro:if>
 

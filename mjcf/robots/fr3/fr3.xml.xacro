@@ -22,7 +22,14 @@
     <xacro:arg name="ee_id"          default="franka_hand" />
     <xacro:arg name="xyz_ee"         default="0 0 0" />
     <xacro:arg name="rpy_ee"         default="0 0 ${-pi/4}" />
-    <xacro:arg name="tcp_xyz"        default="0 0 0.1034" />
+    <!-- Is the end-effector a UMI tip? -->
+    <xacro:arg name="umi_tip"        default="false" />
+    <xacro:if value="$(arg umi_tip)">
+        <xacro:arg name="tcp_xyz"    default="0 0 0.1774" />
+    </xacro:if>
+    <xacro:unless value="$(arg umi_tip)">
+        <xacro:arg name="tcp_xyz"    default="0 0 0.1034" />
+    </xacro:unless>
     <xacro:arg name="tcp_rpy"        default="0 0 0" />
     <xacro:arg name="fix_finger"     default="false" />
     <xacro:arg name="control_mode"   default="effort" />
@@ -74,7 +81,7 @@
         <material name="groundplane" texture="groundplane" texuniform="true" texrepeat="5 5" reflectance="0.2" />
 
         <xacro:fr3_assets arm_id="$(arg arm_id)"/>
-        <xacro:franka_hand_assets/>
+        <xacro:franka_hand_assets umi_tip="$(arg umi_tip)"/>
     </asset>
 
     <!-- ── Worldbody ── -->
@@ -120,7 +127,8 @@
             hand_vis_mesh_indices="[0,1,2,3,4]"
             finger_vis_mesh_indices="[0,1]"
             hand_vis_mesh_materials="['off_white','black','black','white','off_white']"
-            finger_vis_mesh_materials="['off_white','black']">
+            finger_vis_mesh_materials="['off_white','black']"
+            umi_tip="$(arg umi_tip)">
             <cam_body/>
         </xacro:franka_robot>
     </worldbody>

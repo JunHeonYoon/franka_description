@@ -22,9 +22,6 @@
   <!-- Rotation offset between ee and parent frame -->
   <xacro:arg name="rpy_ee" default= "0 0 ${-pi/4}" />
 
-  <!-- Position offset between ee frame and tcp frame -->
-  <xacro:arg name="tcp_xyz" default="0 0 0.1034" />
-
   <!-- Rotation offset between ee frame and tcp frame -->
   <xacro:arg name="tcp_rpy" default="0 0 0" />
 
@@ -39,5 +36,16 @@
   
   <!-- Use finger joint as fixed -->
   <xacro:arg name="fix_finger" default="false" />
+
+  <!-- Is the end-effector a UMI tip? -->
+  <xacro:arg name="umi_tip" default="false" />
+
+  <!-- Position offset between ee frame and tcp frame -->
+  <xacro:if value="${umi_tip}">
+    <xacro:arg name="tcp_xyz" default="0 0 0.1774" />
+  </xacro:if>
+  <xacro:unless value="${umi_tip}">
+    <xacro:arg name="tcp_xyz" default="0 0 0.1034" />
+  </xacro:unless>
 
 </robot>
