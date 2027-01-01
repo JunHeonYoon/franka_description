@@ -49,6 +49,14 @@
                          hand_vis_mesh_materials:='[]'
                          finger_vis_mesh_materials:='[]'
                          ee_vis_mesh_materials:='[]'
+                         link0_coll_mesh_indices:='[]'
+                         link1_coll_mesh_indices:='[]'
+                         link2_coll_mesh_indices:='[]'
+                         link3_coll_mesh_indices:='[]'
+                         link4_coll_mesh_indices:='[]'
+                         link5_coll_mesh_indices:='[]'
+                         link6_coll_mesh_indices:='[]'
+                         link7_coll_mesh_indices:='[]'
                          umi_tip:=false">
 
         <!-- Parse arm_ids and robot_prefixes (comma or space separated) -->
@@ -103,7 +111,15 @@
                     link4_vis_mesh_materials="${link4_vis_mesh_materials}"
                     link5_vis_mesh_materials="${link5_vis_mesh_materials}"
                     link6_vis_mesh_materials="${link6_vis_mesh_materials}"
-                    link7_vis_mesh_materials="${link7_vis_mesh_materials}">
+                    link7_vis_mesh_materials="${link7_vis_mesh_materials}"
+                    link0_coll_mesh_indices="${link0_coll_mesh_indices}"
+                    link1_coll_mesh_indices="${link1_coll_mesh_indices}"
+                    link2_coll_mesh_indices="${link2_coll_mesh_indices}"
+                    link3_coll_mesh_indices="${link3_coll_mesh_indices}"
+                    link4_coll_mesh_indices="${link4_coll_mesh_indices}"
+                    link5_coll_mesh_indices="${link5_coll_mesh_indices}"
+                    link6_coll_mesh_indices="${link6_coll_mesh_indices}"
+                    link7_coll_mesh_indices="${link7_coll_mesh_indices}">
                     <ee_body>
                         <xacro:if value="${hand and ee_id == 'franka_hand'}">
                             <xacro:franka_hand
