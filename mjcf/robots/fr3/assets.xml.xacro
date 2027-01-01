@@ -46,6 +46,9 @@
         <mesh name="link3_coll" file="$(find franka_description)/meshes/robot_arms/fr3/collision/link3.stl"/>
         <mesh name="link4_coll" file="$(find franka_description)/meshes/robot_arms/fr3/collision/link4.stl"/>
         <mesh name="link5_coll" file="$(find franka_description)/meshes/robot_arms/fr3/collision/link5.stl"/>
+        <mesh name="link5_0_coll" file="$(find franka_description)/meshes/robot_arms/fr3/collision/link5_0.obj"/>
+        <mesh name="link5_1_coll" file="$(find franka_description)/meshes/robot_arms/fr3/collision/link5_1.obj"/>
+        <mesh name="link5_2_coll" file="$(find franka_description)/meshes/robot_arms/fr3/collision/link5_2.obj"/>
         <mesh name="link6_coll" file="$(find franka_description)/meshes/robot_arms/fr3/collision/link6.stl"/>
         <mesh name="link7_coll" file="$(find franka_description)/meshes/robot_arms/fr3/collision/link7.stl"/>
     </xacro:macro>
